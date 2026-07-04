@@ -1,0 +1,38 @@
+# 开发环境配置
+app:
+  prefix: '/api/v1'
+  port: 4001
+  publicPath: 'public'
+  log:
+    dir: '../../log'
+db:
+  mysql:
+    host: 212.129.153.22
+    port: 3306
+    username: 'bing'
+    password: 'rootroot'
+    database: 'sims'
+    charset: 'utf8mb4'
+    timezone: '+08:00'
+    logger: 'advanced-log'
+    logging: true
+    multipleStatements: true
+    synchronize: true
+    bigNumberStrings: true
+    supportBigNumbers: true
+redis:
+    host: 'localhost'
+    port: 6389
+    db: 0
+    keyPrefix: 'nest:'
+jwt:
+  secrectKey: 'bao'
+  expiresIn: '1h'
+  refreshTokenExpiresIn: '30d'
+perm:
+  router:
+    whiteList: [{path: '/api/v1/register', method: 'POST'},{path: '/api/v1/login', method: 'POST'},{path: '/api/v1/perm/{id}', method: 'GET'},{path: '/api/v1/upload', method: 'POST'},]
+user:
+  username: 'admin'
+  initialPassword: 'Q123456'
+

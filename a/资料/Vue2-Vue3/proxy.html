@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./js/vue3.js"></script>
+</head>
+<body>
+    <div id="App">
+        <input type="text" id="inp">
+        <div id="textDiv"></div>
+    </div>
+    <script>
+        const obj={}
+        const arr=[1,2,3]
+        const newObj=new Proxy(arr,{
+            set(target,key,value,receive){
+                console.log('target-->',target);
+                console.log('key-->',key);
+                console.log('value-->',value);
+                console.log('receive-->',receive);
+            }
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.loading{
+  /* 旋转动画 */
+  -webkit-animation: rotate 1s linear infinite;
+  animation: rotate 1s linear infinite;
+  /* 设置背景色 */
+  background-color: #fff;
+  width: 100px;
+  transition: all .3s ease;
+}

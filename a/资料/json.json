@@ -1,0 +1,104 @@
+{
+  //eslint 代码自动检查相关配置
+  "eslint.enable": true,
+  "eslint.run": "onType",
+  // "javascript.format.semicolons": "insert", // 格式化时自动加分号
+  "eslint.options": {
+    "extensions": [".js", ".vue"]
+  },
+  "eslint.validate": [
+    "javascriptreact",
+    "vue",
+    "javascript",
+    "html",
+    "ts",
+    "tsx"
+  ],
+  "emmet.includeLanguages": {
+    "editor.formatOnType": "true",
+    "editor.formatOnSave": "true",
+    "wxml": "html"
+  },
+  "editor.formatOnSave": true, // 保存格式化
+  "workbench.colorCustomizations": {
+  
+  },
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "vetur.completion.scaffoldSnippetSources": {
+    "workspace": "💼",
+    "user": "🗒️",
+    "vetur": "✌"
+  },
+  "editor.suggestSelection": "first",
+  "vsintellicode.modify.editor.suggestSelection": "automaticallyOverrodeDefaultValue",
+  "eslint.codeAction.showDocumentation": {
+    "enable": true
+  },
+  "editor.tabSize": 2,
+  "[vue]": {
+    "editor.defaultFormatter": "octref.vetur"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "vscode.css-language-features"
+  },
+  "editor.autoClosingBrackets": "always",
+  "editor.wordWrap": "on",
+  "security.workspace.trust.untrustedFiles": "open",
+  "files.associations": {
+    "*.cjson": "jsonc",
+    "*.wxss": "css",
+    "*.wxs": "javascript"
+  },
+  "minapp-vscode.disableAutoConfig": true,
+  "eslint.format.enable": true,
+  "editor.snippetSuggestions": "top",
+  "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+  // power mode 插件配置
+  "powermode.enabled": true, //启动效果
+  "powermode.presets": "simple-rift", // 关闭代码抖动 「建议关闭，开启容易眼睛花」
+  "powermode.explosions.duration": 1000,
+  "powermode.explosions.customExplosions": [
+    "https://imgur.com/uJLLDxL.gif"
+    // "https://imgur.com/nfgkSBD.gif",
+    // "https://s1.aigei.com/src/img/gif/33/33b0fc01c90a4740a806f81fe19404ea.gif?e=1735488000&token=P7S2Xpzfz11vAkASLTkfHN7Fw-oOZBecqeJaxypL:1f1sapuIur9pEpULkjjON3D0wps=",
+    // "https://s1.aigei.com/src/img/gif/44/44cb48be22d644bd825ef9057243abf1.gif?imageView2/2/w/119&e=1681783200&token=P7S2Xpzfz11vAkASLTkfHN7Fw-oOZBecqeJaxypL:LDbeNiUrI151PtIlw6NvIeo4NFM=",
+    // "https://s1.chu0.com/src/img/gif/f0/f0fdc3c1a699460da921f6b4aff5e842.gif?imageView2/2/w/99&e=1681783200&token=1srnZGLKZ0Aqlz6dk7yF4SkiYf4eP-YrEOdM1sob:4klVp3NF670GXEFYnckNZewWEFI="
+    // "https://s1.aigei.com/src/img/gif/08/087dd17089c74e9889a0267cfba3a935.gif?imageView2/2/w/92&e=1681783200&token=P7S2Xpzfz11vAkASLTkfHN7Fw-oOZBecqeJaxypL:GXOrxCf8GMtTDvXxJuUYy4i7Ato="
+    // "https://alifei03.cfp.cn/creative/vcg/nowarter800/new/VCG211226929902.gif?x-oss-process=image/format,webp"
+    // "https://img.zcool.cn/community/01c5695a52dac5a8012180c527476b.gif"
+    // "https://imgur.com/XtEndkX.gif",
+    // "https://imgur.com/0IwIuv2.gif"
+  ],
+  "powermode.explosions.customCss": {
+    // "top": "2rem",
+    "z-index": -1,
+    "mix-blend-mode": "color-dodge"
+  },
+  "powermode.explosions.explosionOrder": "sequential",
+  "powermode.explosions.size": 10,
+  "powermode.explosions.frequency": 1,
+  "powermode.explosions.offset": 0.18,
+  "powermode.explosions.gifMode": "continue",
+  "powermode.explosions.backgroundMode": "image",
+  "backgroundCover.imagePath": "c:\\Users\\18511\\Desktop\\图片视频\\012afd55e317ad6ac7251df8cf5894.jpg@2o.jpg",
+  "backgroundCover.opacity": 1,
+  "workbench.iconTheme": "vscode-icons",
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "powermode.combo.timerEnabled": "hide",
+  "powermode.shake.enabled": false,
+  "powermode.combo.counterEnabled": "hide",
+  "html.format.contentUnformatted": "",
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "tabnine.experimentalAutoImports": true,
+  "eslint.execArgv": null,
+  "nxConsole.showNodeVersionOnStartup": false,
+  "prettier.requireConfig": true,
+  "cSpell.languageSettings": [],
+  "eslint.codeActionsOnSave.rules": null,
+  "window.zoomLevel": 1,
+ 
+}

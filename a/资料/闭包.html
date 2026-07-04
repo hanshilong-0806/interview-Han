@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+
+  <div>
+    <button type="" id="button1">先延迟再执行</button>
+    <button type="" id="button12">清除定时器</button>
+    <button type="" id="button13">直接执行</button>
+  </div>
+  <div style="margin-top: 20px;">
+    <button type="" id="button2">先执行再延迟</button>
+    <button type="" id="button22">清除定时器</button>
+    <button type="" id="button23">直接执行</button>
+  </div>
+
+
+  
+  
+  <script>
+    let num = 1
+    // fn 要执行的函数
+    // time 时间
+    // options 执行方式 leading为true 先执行后延迟, 为false 先延迟后执行
+     const debounce = (fn,time,options)=>{
+      let timeoutId // 存放 timeout
+      let lastArgs // 存放函数参数
+      let lastThis // 存放函数this
+      const  debounced=(...args)=>{
+        lastArgs = args
+        lastThis = this
+        // 先延迟后延迟时, 上次延时器还未执行时清除掉上次延时器
+        if(timeoutId && !options.leading){ 
+          clearTimeout(timeoutId)
+          timeoutId=null
+        }
+        // 先执行后延迟时,上次延时器执行完了之后,方法才能再次被调用
+        if(options.leading && !timeoutId) fn.apply(this,args) 
+
+        // 先延迟后执行时,因为上面清除了上一次延时器,需要重新计时延迟
+        // 先执行后延迟时,需要等上次执行完成之后才能再次计时延迟
+        if(!timeoutId || !options.leading){
+          timeoutId= setTimeout(() => {
+           if(!options.leading) fn.apply(this, args);
+              clearTimeout(timeoutId)
+              timeoutId=null
+          }, time);
+        }
+      }
+
+      const clearFn=()=>{  // 清除定时器方法
+        if(timeoutId){
+          clearTimeout(timeoutId)
+          timeoutId = null
+      }
+      }
+
+      const flushFn=()=>{  // 立即执行方法
+        if(timeoutId){
+          clearTimeout(timeoutId)
+          timeoutId = null
+      }
+        fn.apply(lastThis, lastArgs);
+      }
+      debounced.clearFn=clearFn
+      debounced.flushFn=flushFn
+
+      return debounced
+     }
+
+     const click1 = debounce(()=>{
+      num+=1
+      console.log("🚀 ~ click1 ~ num:", num)
+     },3000,{leading:false })
+
+     const click2 = debounce(()=>{
+      num+=1
+      console.log("🚀 ~ click1 ~ num:", num)
+     },3000,{leading:true })
+ 
+     document.getElementById('button1').addEventListener('click',click1)
+     document.getElementById('button12').addEventListener('click',click1.clearFn)
+     document.getElementById('button13').addEventListener('click',click1.flushFn)  
+
+     document.getElementById('button2').addEventListener('click',click2)
+     document.getElementById('button22').addEventListener('click',click2.clearFn)
+     document.getElementById('button23').addEventListener('click',click2.flushFn)  
+
+
+     Function.prototype.myApply = function(context,argsArray) {
+    if(!Array.isArray(argsArray)){
+    throw new TypeError("Error");
+
+    }
+  // 判断调用对象是否为函数
+  if (typeof this !== "function") {
+    throw new TypeError("Error");
+  }
+  let result = null;
+  // 判断 context 是否存在，如果未传入则为 window
+  context = context || window;
+  // 将函数设为对象的方法
+  context.fn = this;
+ 
+  result = context.fn(...argsArray );
+  // 将属性删除
+  delete context.fn;
+  return result;
+};
+
+Function.prototype.MyCall=function(context,...args){
+  let result ;
+  context = context || window
+  context.fn = this
+  result = context.fn(...args)
+  delete context.fn;
+  return result;
+}
+
+Function.prototype.myBind=function(context,...args){
+  let _this = this;
+  return function () {
+    let result;
+    context = context || window
+    context.fn =  _this
+    _this=null;
+    result = context.fn(...args)
+    delete context.fn;
+    return result;
+  }
+
+}
+
+function name(params,params1) {
+  console.log('🚀 ~ this :', this )
+  return params + params1
+}
+
+const obj={
+  age:18
+}
+// const a=name.myApply(obj,['哈哈','aa'])
+// console.log('🚀 ~ a : ', a)
+
+// const b=name.MyCall(obj,'哈哈','aa')
+// console.log('🚀 ~ b : ', b)
+
+const c=name.myBind(obj,'哈哈','aa')()
+console.log('🚀 ~ c : ', c)
+  </script>
+
+</body> 
+</html>

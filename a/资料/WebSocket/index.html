@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="registryValue">
+    <button id="btnRegistry">注册</button>
+    <input type="text" name="" id="inputValue">
+    <button disabled id="btnSend">发送</button>
+    <div id="context"></div>
+    <script>
+
+        // 简单实现客户端与服务器发送信息
+        // btnSend.onclick=function (){
+        //     const value=inputValue.value.trim();
+        //     // 向服务器发送信息
+        //     client.send(JSON.stringify({msg:value,code:200}))
+        // }
+        // // 接受服务器发送的信息 client.onmessage=()=>{}
+        // client.onmessage=function (msg){
+        //     const str=JSON.parse(msg.data).msg;
+        //     context.innerHTML += '<br>' + str
+        // }
+
+
+        // 连接服务器  ws://localhost:8083/ 为服务器地址
+        const client=new WebSocket("ws://localhost:8083/")
+        let username=''
+        // 点击注册按钮
+        btnRegistry.onclick=function (){
+             // 注册 input 的 value
+            const value=registryValue.value.trim()
+            // 发送注册信息
+            client.send(JSON.stringify({
+                type:'registry',
+                code:200,
+                message:'用户注册',
+                user:{username:value,password:'123456'}
+            }))
+        }
+        // 点击发送消息
+        btnSend.onclick=function () {
+            // 信息 input 的 value 
+            const value = inputValue.value.trim()
+            // 发送聊天信息
+            client.send(JSON.stringify({
+                type:'message',
+                code:200,
+                message:value,
+                user:{username:username}
+            }))
+        }
+
+        // 接收服务器发送来的信息
+        client.onmessage=function (msg) {
+            const msgObj=JSON.parse(msg.data)
+            console.log(msgObj);
+            // 状态为 "response" 注册成功
+            if(msgObj.type==="response"){
+                username=msgObj.user.username
+                btnSend.disabled=false
+            }
+            // 状态为 "message" 接收消息
+            if(msgObj.type==='message'){
+                console.log(msgObj);
+                context.innerHTML += msgObj.user.username + ':' + msgObj.message + '<br>'
+            }
+        }
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+

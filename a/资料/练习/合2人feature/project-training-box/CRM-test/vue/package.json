@@ -1,0 +1,59 @@
+{
+  "name": "ztjy-sims",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "npm run format && vue-cli-service build",
+    "commit:comment": "引导设置规范化的提交信息",
+    "commit": "cz",
+    "format": "npm run lint && npm run pretty",
+    "lint": "eslint --fix src/ --ext .js,.vue --max-warnings=0",
+    "pretty": "prettier --write 'src/**/*.{js,vue}'"
+  },
+  "dependencies": {
+    "axios": "0.27.2",
+    "core-js": "3.22.4",
+    "crypto-js": "4.1.1",
+    "echarts": "^5.3.3",
+    "element-ui": "2.15.8",
+    "js-export-excel": "^1.1.4",
+    "mavon-editor": "2.10.4",
+    "normalize.css": "8.0.1",
+    "nprogress": "0.2.0",
+    "path-browserify": "1.0.1",
+    "path-to-regexp": "6.2.1",
+    "sass": "^1.52.3",
+    "screenfull": "^6.0.1",
+    "vue": "2.6.14",
+    "vue-router": "3.5.3",
+    "vue-template-compiler": "2.6.14",
+    "vuex": "3.6.2",
+    "vuex-along": "^1.2.13",
+    "vuex-persistedstate": "4.1.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^16.2.4",
+    "@commitlint/config-conventional": "^16.2.4",
+    "@vue/cli-plugin-babel": "5.0.4",
+    "@vue/cli-plugin-router": "5.0.4",
+    "@vue/cli-plugin-vuex": "5.0.4",
+    "@vue/cli-service": "5.0.4",
+    "@vue/eslint-config-prettier": "^7.0.0",
+    "cz-conventional-changelog": "^3.3.0",
+    "eslint": "8.15.0",
+    "eslint-config-standard": "17.0.0",
+    "eslint-plugin-prettier": "^4.0.0",
+    "eslint-plugin-vue": "8.7.1",
+    "husky": "^8.0.0",
+    "prettier": "^2.6.2",
+    "sass-loader": "^12.6.0",
+    "script-ext-html-webpack-plugin": "2.1.5",
+    "svg-sprite-loader": "6.0.11"
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+.eslintrc.js
+scripts/*
+public/*
+dist

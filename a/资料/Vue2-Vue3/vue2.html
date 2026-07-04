@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./js/vue2.js"></script>
+</head>
+<body>
+    <div id="App">
+        <div>
+            <input type="text" v-model="text">
+            <p>{{text}}</p>
+        </div>
+        <div>
+           <button @click="btnClick" id="btn">点击</button>
+            <ul>
+                <li v-for="(item,index) in list">{{item}}</li>
+            </ul>
+        </div>
+    </div>
+    <script>
+        // 怎么监听 数据变化
+            // Object.defineProperty() //
+            // 1. 监听对象是没有问题的
+            // 2. 监听数组 : push  splice 这些都监听不到
+            // 3. 监听数组下标方面 有很大的局限性 vue2监听不到下标的变化
+            // 4. vue : 底层讲数组方法给重写了
+                    // 'push',
+                    // 'pop',
+                    // 'shift',
+                    // 'unshift',
+                    // 'splice',
+                    // 'sort',
+                    // 'reverse'
+            //  5. 通过数组下标修改元素还是无法监听（没有重写）
+                    // 在类的原型上有一个方法 $set 可以解决
+                    // 类的.prototype === 实例.__proto__
+                    // $set(数据源,下标,值) 方法来通过下标来修改数组的元素
+                    // this.$set(this.list,1,5)  
+
+        new Vue({
+            el:"#App",
+            data:{
+                text:'',
+                list:[1,2,3]
+            },
+            methods:{
+                btnClick:function(){
+                    // $set(数据源,下标,值) 方法来通过下标来修改数组的元素
+                    this.$set(this.list,1,5)  
+                }
+            }
+        })
+    </script>
+</body>
+</html>

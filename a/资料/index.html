@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html{
+      overflow: hidden;
+    }
+    body {
+      display: flex;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sider {
+      background-color: #3679f7;
+      width: 250px; /* 固定宽度 */
+      height: 100vh;
+      flex-shrink: 0;
+      overflow-y: auto;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      min-height: 100vh;
+    }
+
+    .header {
+      height: 100px;
+      background-color: #5797f8;
+      position: sticky;
+      top: 0;
+      width: 100%;
+      flex-shrink: 0;
+      z-index: 1; /* 确保 header 在 content 上方 */
+    }
+
+    .content {
+      background-color: #245bd1;
+      flex-grow: 1;
+    }
+
+    .footer {
+      height: 100px;
+      flex-shrink: 0;
+      background-color: #5797f8;
+    }
+    .context{
+      height: 1000px;
+      background-color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="sider">menu</div>
+  <div class="container">
+    <header class="header">header</header>
+    <div class="content">content
+      <div class="context">
+         <div>
+            <button type="" id="button1">先延迟再执行</button>
+            <button type="" id="button1-1">取消延迟</button>
+            <button type="" id="button1-2">直接执行</button>
+         </div>
+         <div>
+          <button type="" id="button2">先执行再延迟</button>
+          <button type="" id="button2-1">取消延迟</button>
+          <button type="" id="button2-2">直接执行</button>
+       </div>
+      </div>
+    </div>
+    <footer class="footer">footer</footer>
+  </div>
+
+  <script>
+
+    function user(name,age) {
+      console.log('🚀 ~ this :', this)
+        console.log('🚀 ~ user :', `${name}今年${age}岁` )
+    }
+
+    const obj = { 
+      size: 180
+    }
+
+    user('小米',20)
+
+    Function.prototype.MyCall = function( context, ...args ){
+      if(typeof this !== 'function'){
+        throw new TypeError('This is not a function')
+      }
+      let content = context || window
+      let result 
+      content.fn  = this
+      result = content.fn(...args)
+      delete content.fn
+      return content
+    }
+
+    user.MyCall(obj,'小红',20)
+
+    Function.prototype.MyApply = function( context, args ){
+      if(typeof this !=='function'){
+        throw new TypeError('This is not a function')
+      }
+      if(!Array.isArray(args)){
+        throw new TypeError('Error:Array')
+      }
+      let content = context || window
+      let result
+      content.fn=this
+      result = content.fn(...args)
+      delete content.fn
+      return result
+    }
+    user.MyApply(obj,['小兰',20])
+
+    Function.prototype.MyBind = function(context,...args){
+      const _this = this
+      return function(){
+        if(typeof _this!=='function'){
+          throw new TypeError('This is not a function')
+        }
+        let result
+        const content = context || window
+        content.fn = _this
+        result = content.fn(...args)
+        delete content.fn
+        return result
+      }
+    }
+
+    user.MyBind(obj,'小绿',20)()
+
+    const list = [
+            { id: 1, pid: 0, name: '超市' },
+            { id: 2, pid: 0, name: '生鲜区' },
+            { id: 3, pid: 1, name: '零食区' },
+            { id: 4, pid: 2, name: '大虾' },
+            { id: 5, pid: 2, name: '猪肉' },
+            { id: 6, pid: 13, name: '卫生纸' },
+            { id: 7, pid: 3, name: '薯片' },
+            { id: 8, pid: 7, name: '烧烤味' },
+            { id: 9, pid: 7, name: '黄瓜味' }
+        ]
+
+
+  function setListType(list) {
+    let map={}
+    let newList= []
+    list.map(item=>{
+      map[item.id]={...item,children:[]}
+    })
+    Object.values(map).forEach(item=>{
+      if(item.pid===0){
+        newList.push(item)
+      }else{
+        if(map[item.pid]){
+          map[item.pid].children.push(item)
+        }
+      }
+    })
+    return newList
+  }
+  console.log('🚀 ~ setListType :', setListType(list) )
+
+  function setListTypeFn(list,pid=0) {
+    const newList =[]
+    list.forEach(item=>{
+      if(item.pid===pid){
+        item.children=setListTypeFn(list,item.id)
+        newList.push(item)
+      }
+    })
+    return newList
+  }
+console.log('🚀 ~ setListTypeFn :', setListTypeFn(list))
+
+
+function antiShake(fn,time,{leading}) {
+    let timeoutId
+    let lastThis
+    let lastArgs
+    
+    const resultFn = function(){
+      fn.apply(lastThis,lastArgs)
+      lastThis=null
+      lastArgs=null
+    } 
+     function antiShakeFn(...args) {
+        lastArgs = args
+        lastThis = this
+
+        if(timeoutId && !leading){
+          clearTimeout(timeoutId)
+          timeoutId=null
+        }
+
+        if(leading && !timeoutId) resultFn()
+
+        if(!leading||(leading && !timeoutId)){
+          timeoutId = setTimeout(() => {
+             if(!leading) resultFn()
+             clearTimeout(timeoutId)
+             timeoutId=null
+           }, time); 
+      }
+}
+
+  const clearFn = ()=>{
+    clearTimeout(timeoutId)
+    timeoutId=null
+  }
+
+  const atOnceFn  =()=>{
+    clearTimeout(timeoutId)
+    timeoutId=null
+    resultFn()
+  }
+
+  antiShakeFn.atOnceFn = atOnceFn
+  antiShakeFn.clearFn = clearFn
+
+  return antiShakeFn
+
+}
+let num = 1
+const click1Fn = antiShake(()=>{
+  num += 1
+  console.log('🚀 ~ num :', num)
+},3000,{leading:false})
+
+const click2Fn = antiShake(()=>{
+  num += 1
+  console.log('🚀 ~ num :', num)
+},3000,{leading:true})
+
+document.getElementById('button1').addEventListener('click',click1Fn)
+document.getElementById('button1-1').addEventListener('click',click1Fn.clearFn)
+document.getElementById('button1-2').addEventListener('click',click1Fn.atOnceFn)
+document.getElementById('button2').addEventListener('click',click2Fn)
+document.getElementById('button2-1').addEventListener('click',click2Fn.clearFn)
+document.getElementById('button2-2').addEventListener('click',click2Fn.atOnceFn)
+
+  </script>
+</body>
+</html>

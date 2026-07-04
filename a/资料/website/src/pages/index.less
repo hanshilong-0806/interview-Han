@@ -1,0 +1,87 @@
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: nunito_for_arco, Helvetica Neue, Helvetica, PingFang SC,
+    Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  text-decoration: none;
+}
+
+.App {
+  width: 100vw;
+  height: 100vh;
+}
+.ant-layout {
+  width: 100%;
+  height: 100%;
+}
+.ant-layout-header {
+  background-color: #fff;
+}
+.ant-layout-header .anticon {
+  font-size: 30px;
+  margin-left: 30px;
+}
+.layout-left {
+  width: 100%;
+  height: 100%;
+  padding: 20px 0px;
+  overflow: hidden;
+  .logo {
+    width: 80%;
+    height: 45px;
+    margin-left: 20px;
+    background-color: #4d5c6a;
+  }
+  ul {
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+    .active {
+      li {
+        color: #fff;
+        background-color: #1890ff;
+      }
+      li:hover {
+        background-color: #1890ff;
+      }
+    }
+    li {
+      width: 100%;
+      height: 50px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      color: #a5adb4;
+      overflow: hidden;
+      p {
+        height: 100%;
+        line-height: 50px;
+        margin: 0;
+        flex-shrink: 0;
+        font-size: 16px;
+      }
+      .anticon {
+        font-size: 30px;
+        width: 80px;
+        height: 100%;
+        line-height: 61px;
+        display: inline-block;
+        flex-shrink: 0;
+      }
+    }
+    li:hover {
+      color: #fff;
+      background-color: #4d5c6a;
+    }
+  }
+}

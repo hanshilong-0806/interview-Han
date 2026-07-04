@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+  <script>
+   const arr = [1,2,3,[1,2,3]]
+   let arr1 = [...arr]
+   arr1[3][0] = 9
+   console.log('🚀 ~ :', arr)
+   console.log('🚀 ~ :', arr1)
+
+    const obj = {
+      name:'晓红',
+      a:{
+        sex:1
+      }
+    }
+    const obj1={...obj}
+    obj1.name='小兰'
+    obj1.a.sex=22
+    console.log('🚀 ~ obj :', obj)
+    console.log('🚀 ~ obj1 :', obj1)
+
+
+    function MyPromise(executeFn) {
+      const _this = this;  // 保存 this,防止某些 函数内 this 不对
+      _this.PromiseState = 'pending'  // Promise 的初始状态, 共 pending 、fulfilled 、rejected 三种状态 
+      _this.PromiseResult = null // 返回值
+      _this.resultCallback =[] // 保存要执行的 Promise , 遇到异步时, 需要在 resolve / reject 中调用 .then内的代码
+
+      // 成功方法,在 Promise 状态为 pending时 修改Promise 状态改为 fulfilled 并保存值和调用 resultCallback 中的 Promise
+      const resolve = function(data){ 
+          if(_this.PromiseState == 'pending'){
+              _this.PromiseState= 'fulfilled'
+              _this.PromiseResult = data
+              _this.resultCallback.forEach(item=>{
+                  item?.onResolved(data)
+              })
+          } 
+      }
+
+      // 失败方法,在 Promise 状态为 pending时  修改Promise 状态改为 rejected 并保存值和调用 resultCallback 中的 Promise
+      const reject = function(data){ 
+          if(_this.PromiseState == 'pending'){
+              _this.PromiseState= 'rejected'
+              _this.PromiseResult = data
+              _this.resultCallback.forEach(item=>{
+                  item?.onRejected(data)
+              })
+          }
+       }
+
+      try {
+        return executeFn(resolve, reject)        
+      } catch (error) {
+        reject(error) // 捕获 不是通过 resolve/ reject,的失败状态,比如 throw
+      }
+    }
+
+    // Promise 的 .then 方法
+    MyPromise.prototype.then = function(onResolved, onRejected) {
+        const _this = this; // 保存 this,防止某些 函数内 this 不对
+        return new MyPromise((resolve,reject)=>{ // 返回一个 Promise
+          
+            const resultFn  = (type,typeFn)=>{
+                try{
+                    const result = type(_this.PromiseResult) // 拿到返回的值
+                    if(result instanceof Promise){ // 判断 值 是否是 Promise 类型
+                      result.then(r=>{  // 如果是 成功就将 值的.then  的成功值赋值到当前.then
+                        resolve(r)
+                      },j=>{          // 如果是 失败就将 值的.then 的失败值赋值到当前.then
+                        reject(j)
+                      })
+                    }else{
+                      typeFn(result) // 如果是成功就调 resolve , 如果是失败就调 reject
+                    }
+                }catch(error){
+                  reject(error) // 捕获 不是通过 resolve/ reject,的失败状态,比如 throw
+                }
+            }
+
+            if(_this.PromiseState=='fulfilled' && onResolved){ // 判断当前promise 是 fulfilled 状态就调 resolve
+                resultFn(onResolved,resolve)
+              }
+            if(_this.PromiseState=='rejected' && onRejected){  // 判断当前promise 是 rejected 状态就调 resolve
+              resultFn(onRejected,reject)
+            }
+            if(_this.PromiseState=='pending'){  // 判断当前promise 是 pending 状态就将 onResolved / onRejected 保存到 resultCallback 中,等待 异步执行完毕之后调用
+                _this.resultCallback.push({
+                    onResolved:(data)=>{
+                      resultFn(onResolved,resolve)
+                      onResolved(data)
+                    },
+                    onRejected:(data)=>{
+                      resultFn(onRejected,resolve)
+                      onRejected(data)
+                    }
+                })
+            }
+        })
+    }
+
+
+    // Promise 的 .catch 方法
+    MyPromise.prototype.catch = function(onRejected){
+      this.then(null,onRejected) // 利用 .then 的 第二个参数 来实现
+    }
+    // Promise all  方法
+    
+    MyPromise.all = function(list){  //接受一个 Promise 数组
+      // 用来保存每个 Promise 的返回值
+      let resultList = [] 
+      // 用来记录当前list 已经执行 的数量
+      let promiseIndex = 0 
+      // 返回一个 Promise
+      return new MyPromise((resolve,reject)=>{ 
+          // 遍历 传进来的每一个 Promise
+          for (let i = 0; i < list.length; i++) {
+                 // 如果 当前 Promise 执行成功,就将返回值保存到 resultList 并且 promiseIndex+1
+                list[i].then(res=>{  
+                resultList[i]=res
+                promiseIndex++;
+                // 当 promiseIndex 等于 list 的长度时,说明 全部promise都执行完毕了
+                if(promiseIndex===list.length){ 
+                    // 调用要返回的 Promise 的 resolve 方法,修改 返回的 Promise 的状态 以及值
+                    resolve(resultList)  
+                }
+            },(err)=>{ 
+                // 如果其中有一个Promise 执行失败, 就调用要返回的 Promise 的 reject 方法,修改 返回的 Promise 的状态 以及值 
+                reject(err)
+            })   
+          } 
+      })
+    }
+
+   // Promise race  方法
+    MyPromise.race = function(list){ //接受一个 Promise 数组
+        return new MyPromise((resolve,reject)=>{ // 返回一个 Promise
+          for (let i = 0; i < list.length; i++) {  // 遍历 传进来的每一个 Promise
+              list[i].then(res=>{ // 如果 最快一个Promise 执行成功, 就调用要返回的 Promise 的 resolve 方法,修改 返回的 Promise 的状态 以及值
+                resolve(res)
+              },(err)=>{ // 如果最快一个Promise 执行失败, 就调用要返回的 Promise 的 reject 方法,修改 返回的 Promise 的状态 以及值
+                reject(err)
+              })
+        
+          }
+        }) 
+    }
+
+    // Promise resolve  方法
+    MyPromise.resolve =function(data){
+      return new MyPromise((resolve)=>resolve(data)) // 直接通过 new MyPromise 创建一个 Promise ,并且调用 resolve 返回成功
+    }
+
+    // Promise reject  方法
+    MyPromise.reject =function(data){
+      return new MyPromise((resolve,reject)=>reject(data)) // 直接通过 new MyPromise 创建一个 Promise ,并且调用 reject 返回成功
+    }
+
+    // Promise.resolve('成功').finally(()=> {
+    //   console.log("🚀 ~ Promise.resolve ~ finally:"  )
+    // })
+
+    // Promise.reject('失败').finally( () => {
+    //   console.log("🚀 ~ Promise.reject ~ finally:"   )
+    // })
+
+    // MyPromise.resolve('成功').finally(() => {
+    //   console.log("🚀 ~ MyPromise.resolve ~ res:"  )
+    // })
+
+    // MyPromise.reject('失败').finally(() => {
+    //   console.log("🚀 ~ MyPromise.reject ~ err:"   )
+    // })
+
+    //   Promise.race([
+    //     new Promise((resolve,reject)=>reject(1)),
+    //     new Promise((resolve,reject)=>resolve(2)),
+    //     new Promise((resolve,reject)=>resolve(3)),
+    //     new Promise((resolve,reject)=>reject(4)),
+    //     new Promise((resolve,reject)=>resolve(5)),
+    //     new Promise((resolve,reject)=>resolve(6))
+    //   ]).then(res => {
+    //     console.log("🚀  Promise.race ~ res:", res)
+    //   },(err)=>{
+    //     console.log("🚀  Promise.race ~ err:", err)
+    //   }) 
+ 
+    // const dataMyPromise = MyPromise.race([
+    //     new MyPromise((resolve,reject)=>resolve(1)),
+    //     new MyPromise((resolve,reject)=>resolve(2)),
+    //     new MyPromise((resolve,reject)=>resolve(3)),
+    //     new MyPromise((resolve,reject)=>reject(4)),
+    //     new MyPromise((resolve,reject)=>resolve(5)),
+    //     new MyPromise((resolve,reject)=>reject(6))
+    //   ]).then(res => {
+    //     console.log("🚀  MyPromise.race ~ res:", res)
+    //     return res
+    //   },(err)=>{
+    //     console.log("🚀  MyPromise.race ~ err:", err)
+    //   }) 
+ 
+      // .catch((err)=>{
+      //   console.log("🚀  MyPromise.all ~ err:", err)
+
+      // }) 
+
+    // const promise = new Promise((resolve,reject)=>{
+    //     setTimeout(() => {
+    //         // resolve('成功')
+    //         // throw 'Error'
+    //       reject('失败')        
+    //     }, 100);
+    // })
+
+    // const myPromise = new MyPromise((resolve,reject)=>{
+    //   setTimeout(() => {
+    //         // resolve('成功')
+    //         // throw 'Error'
+    //       reject('失败')        
+    //     }, 100);
+    // })
+
+  //  const promiseThen= promise.then((res) => {
+  //     return new Promise((res,rej)=>{
+  //       res(123)
+  //     })
+  //   })
+
+
+  //   const myPromiseThen= myPromise.then(res => {
+  //     return new Promise((res,rej)=>{
+  //       res(123)
+  //     })
+  //   },(err) => {
+  //     console.log("🚀 ~ myPromiseThen ~ err:", err)
+  //     return err
+  //   })
+
+  // const promiseCatch = promise.catch(err=>{
+  //   console.log('====================================');
+  //   console.log(err);
+  //   console.log('====================================');
+  // })
+
+  // const mtPromiseCatch = myPromise.catch(err=>{
+  //   console.log('====================================');
+  //   console.log(err);
+  //   console.log('====================================');
+  // })
+
+
+    
+    // console.log("🚀 ~ promise ~ promise:", promise)
+    // console.log("🚀 ~ myPromise ~ myPromise:", myPromise)
+
+
+  </script>
+
+</body>
+</html>

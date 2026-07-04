@@ -1,0 +1,37 @@
+// 注意noEmit : true : 生成文件 和webpack打包冲突 所以要设置成false
+// 
+
+{
+  "compilerOptions": {
+    "target": "es5",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": false,
+    "jsx": "react-jsx",
+    "outDir": "./dist",
+    // "rootDir": "./src",
+    // "baseUrl": "./src",
+    // "paths": {
+    //   "@": [
+    //     "./src"
+    //   ],
+    // }
+  },
+  "include": [
+    "./src"
+  ]
+}
